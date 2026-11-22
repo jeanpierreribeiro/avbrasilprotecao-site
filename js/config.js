@@ -19,7 +19,11 @@ const CONFIG = {
   DEPOIMENTO_1_URL: '{{DEPOIMENTO_1_URL}}', // Instagram ou YouTube
   DEPOIMENTO_2_URL: '{{DEPOIMENTO_2_URL}}',
   DEPOIMENTO_3_URL: '{{DEPOIMENTO_3_URL}}',
-  RAZAO_SOCIAL: 'ASSOCIACAO DOS VEICULOS PESADOS',
+  // Páginas de anúncio (/simular-protecao…): pixel/tag só carregam com o ID preenchido E depois do "Aceitar todos" dos cookies.
+  META_PIXEL_ID: '{{META_PIXEL_ID}}', // só dígitos
+  GOOGLE_ADS_ID: '{{GOOGLE_ADS_ID}}', // ex.: AW-123456789
+  GOOGLE_ADS_LABEL: '{{GOOGLE_ADS_LABEL}}', // rótulo da conversão "clique no WhatsApp"
+  RAZAO_SOCIAL:'ASSOCIACAO DOS VEICULOS PESADOS',
   CNPJ: '09.143.414/0001-44',
 };
 
