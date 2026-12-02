@@ -6,7 +6,7 @@
    ========================================================================== */
 
 const CONFIG = {
-  WHATSAPP: '{{WHATSAPP}}', // somente dígitos com DDI, ex.: 5531999999999
+  WHATSAPP: '558007112120', // +55 800 711 2120 (somente dígitos com DDI)
   URL_AREA_ASSOCIADO: '{{URL_AREA_ASSOCIADO}}', // AV Connect: página de login (só um link; o ambiente do associado fica para um segundo momento)
   URL_APP: '{{URL_APP}}', // REDE AV: clique nos parceiros leva ao app (um link só, pendente)
   URL_RASTREAMENTO: '{{URL_RASTREAMENTO}}',
