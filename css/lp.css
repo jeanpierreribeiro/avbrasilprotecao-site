@@ -184,3 +184,29 @@
 .lp-foot__grid { grid-template-columns: 1.1fr 1.2fr 1fr; }
 @media (max-width: 1023.98px) { .lp-foot__grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 599.98px) { .lp-foot__grid { grid-template-columns: 1fr; } }
+
+/* ---- Ajustes de 03/12/2026 (retorno do time) ---- */
+/* "Desde 2007" grande ao lado da logo, no cabeçalho */
+.lp-since { flex: none; display: flex; align-items: baseline; gap: 8px; margin: 0; padding-left: 20px; border-left: 1px solid rgba(255, 255, 255, .28); line-height: 1; white-space: nowrap; transition: border-color .3s; }
+.lp-since__l { font-size: 16px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--color-ink-on-brand-muted); transition: color .3s; }
+.lp-since__y { font-size: 32px; font-weight: 800; letter-spacing: -.02em; color: var(--color-gold-300); transition: color .3s; }
+.hdr.is-solid .lp-since { border-color: var(--color-border); }
+.hdr.is-solid .lp-since__l { color: var(--color-ink-muted); }
+.hdr.is-solid .lp-since__y { color: var(--color-navy); }
+@media (max-width: 639.98px) {
+  .lp-since { flex-direction: column; align-items: flex-start; gap: 2px; padding-left: 12px; }
+  .lp-since__l { font-size: 11px; letter-spacing: .16em; }
+  .lp-since__y { font-size: 24px; }
+}
+@media (max-width: 359.98px) { .lp-since { display: none; } }
+
+/* Sobrelinha do hero maior */
+.lp-hero .eyebrow { padding: 10px 20px; font-size: 16px; line-height: 22px; letter-spacing: .12em; }
+@media (max-width: 639.98px) { .lp-hero .eyebrow { padding: 8px 14px; font-size: 13px; line-height: 18px; } }
+
+/* Botão "Simular proteção" do cabeçalho com texto maior */
+.lp-hdr .hdr__cta, .lp-hdr.is-solid .hdr__cta { min-height: 54px; padding-inline: 28px; font-size: 19px; line-height: 24px; }
+@media (max-width: 639.98px) { .lp-hdr .hdr__cta, .lp-hdr.is-solid .hdr__cta { min-height: 46px; padding-inline: 14px; font-size: 16px; } }
+
+/* Selo "Desde 2007" abaixo do título dos números, um pouco maior */
+.lp .nums__since { font-size: 17px; line-height: 24px; letter-spacing: .2em; }
