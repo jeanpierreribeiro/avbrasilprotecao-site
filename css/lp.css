@@ -231,3 +231,7 @@
   .lp-ben__panel .h3 { font-size: 26px; line-height: 32px; }
   .lp-ben__panel > p, .lp-checks { font-size: 17px; line-height: 25px; }
 }
+
+/* Simulador: vetores novos dos veículos (03/12), um pouco maiores */
+.sim__art { height: 64px; }
+@media (max-width: 639.98px) { .sim__art { height: 50px; } }
