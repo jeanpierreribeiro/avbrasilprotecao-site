@@ -235,3 +235,7 @@
 /* Simulador: vetores novos dos veículos (03/12), um pouco maiores */
 .sim__art { height: 64px; }
 @media (max-width: 639.98px) { .sim__art { height: 50px; } }
+
+/* Simulador: respiro entre os veículos e o passo 2 (03/12) */
+.sim__more { margin-top: 14px; }
+@media (max-width: 639.98px) { .sim__more { margin-top: 10px; } }
