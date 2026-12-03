@@ -239,3 +239,10 @@
 /* Simulador: respiro entre os veículos e o passo 2 (03/12) */
 .sim__more { margin-top: 14px; }
 @media (max-width: 639.98px) { .sim__more { margin-top: 10px; } }
+
+/* Números: cada legenda em uma linha só (03/12). A fonte só diminui se a coluna for estreita;
+   no celular (2 colunas apertadas) a legenda volta a quebrar, para não ficar pequena demais. */
+@media (min-width: 520px) {
+  .lp .nums__cap { max-width: none; white-space: nowrap; font-size: min(16px, calc(100cqi / 16)); }
+}
+@media (max-width: 1199.98px) { .lp .nums__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; } }
