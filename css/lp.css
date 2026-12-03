@@ -210,3 +210,24 @@
 
 /* Selo "Desde 2007" abaixo do título dos números, um pouco maior */
 .lp .nums__since { font-size: 17px; line-height: 24px; letter-spacing: .2em; }
+
+/* Benefícios: todo o texto maior (retorno do time, 03/12) */
+.lp-ben .eyebrow { padding: 9px 18px; font-size: 15px; line-height: 20px; }
+.lp-bcard { gap: 12px; padding: 30px; }
+.lp-bcard .tile { width: 58px; height: 58px; }
+.lp-bcard .h4 { font-size: 25px; line-height: 32px; }
+.lp-bcard p { font-size: 18px; line-height: 28px; }
+.lp-bcard__tags span { padding: 6px 12px; font-size: 15px; line-height: 20px; }
+.lp-ben__panel .h3 { font-size: 30px; line-height: 36px; }
+.lp-ben__panel > p { font-size: 19px; line-height: 28px; }
+.lp-checks { gap: 14px; font-size: 19px; line-height: 27px; }
+.lp-checks .avb-icon { width: 22px; height: 22px; margin-top: 2px; }
+.lp-ben__cta .caption { font-size: 16px; line-height: 24px; }
+@media (max-width: 599.98px) {
+  .lp-bcard { padding: 20px; }
+  .lp-bcard .h4 { font-size: 21px; line-height: 27px; }
+  .lp-bcard p { font-size: 17px; line-height: 26px; }
+  .lp-bcard__tags span { font-size: 14px; }
+  .lp-ben__panel .h3 { font-size: 26px; line-height: 32px; }
+  .lp-ben__panel > p, .lp-checks { font-size: 17px; line-height: 25px; }
+}
