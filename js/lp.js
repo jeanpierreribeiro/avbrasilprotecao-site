@@ -193,6 +193,25 @@ if (hasGsap && !reduce) {
     gsap.fromTo('.lp-risk__ph--b', { yPercent: -4 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.lp-risk__media', start: 'top bottom', end: 'bottom top', scrub: true } });
   }
 
+  // Pesados (/simular-protecao-pesado): pares de fotos da faixa de riscos se separam com a rolagem;
+  // o orçamento de exemplo entra linha a linha e o total sobe até o valor final (que já está no HTML).
+  $$('[data-pair]').forEach((m) => {
+    const st = { trigger: m, start: 'top bottom', end: 'bottom top', scrub: true };
+    gsap.fromTo($('[data-pair-a]', m), { yPercent: 6 }, { yPercent: -4, ease: 'none', scrollTrigger: st });
+    gsap.fromTo($('[data-pair-b]', m), { yPercent: -4 }, { yPercent: 8, ease: 'none', scrollTrigger: { ...st } });
+  });
+  $$('[data-bill]').forEach((bill) => {
+    const tot = $('[data-bill-total]', bill), end = +tot.dataset.billTotal;
+    const fmt = (v) => v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    tot.textContent = fmt(0);
+    const ob = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return; ob.disconnect(); bill.classList.add('is-in');
+      const o = { v: 0 };
+      gsap.to(o, { v: end, delay: 0.5, duration: 2.2, ease: 'power2.out', onUpdate: () => (tot.textContent = fmt(Math.round(o.v))), onComplete: () => (tot.textContent = fmt(end)) });
+    }, { threshold: 0.35 });
+    ob.observe(bill);
+  });
+
   // Números: contagem (o valor final já está no HTML sem JS ou com movimento reduzido)
   const countEls = $$('[data-count]');
   const runCount = (el) => { const end = +el.dataset.count, o = { v: 0 }; gsap.to(o, { v: end, delay: 0.6, duration: 4, ease: 'sine.inOut', onUpdate: () => (el.textContent = Math.round(o.v)), onComplete: () => (el.textContent = end) }); };

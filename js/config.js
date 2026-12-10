@@ -33,6 +33,10 @@ const WA_MESSAGES = {
   van: 'Olá! Vim pelo site da AV Brasil Proteção e quero simular a proteção da minha van/furgão.',
   caminhao: 'Olá! Vim pelo site da AV Brasil Proteção e quero simular a proteção do meu caminhão.',
   carreta: 'Olá! Vim pelo site da AV Brasil Proteção e quero simular a proteção da minha carreta.',
+  // Página /simular-protecao-pesado (textos novos aprovados pelo time em 10/12/2026)
+  pesado: 'Olá! Vim pelo site da AV Brasil Proteção e quero simular a proteção do meu caminhão/rebocador ou carreta/semirreboque.',
+  pesado_caminhao: 'Olá! Vim pelo site da AV Brasil Proteção e quero simular a proteção do meu caminhão ou rebocador.',
+  pesado_carreta: 'Olá! Vim pelo site da AV Brasil Proteção e quero simular a proteção da minha carreta ou semirreboque.',
 };
 
 const isPlaceholder = (v) => typeof v === 'string' && v.startsWith('{{');

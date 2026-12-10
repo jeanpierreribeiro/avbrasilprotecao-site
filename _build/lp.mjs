@@ -138,6 +138,137 @@ const PAGES = {
   },
 };
 
+/* --------------------------------------------------------------------------
+   /simular-protecao-pesado (10/12/2026): derivada da genérica, só veículos pesados.
+   Decisões do time nesta sessão: simulador com 2 opções; mensagens de WhatsApp próprias; título = Copy §3.1 variação B;
+   sem "Carro reserva" (nem no cartão nem no texto); faixa de riscos refeita a partir da página antiga (custo do conserto +
+   números recentes com fonte); Diferenciais, REDE AV, Como se associar e chamada final iguais aos da genérica.
+   -------------------------------------------------------------------------- */
+const G = PAGES['simular-protecao'];
+PAGES['simular-protecao-pesado'] = {
+  ...G,
+  title: 'Proteção para Caminhão e Carreta | AV Brasil Proteção', // NOVO
+  description: 'Simule grátis a proteção do seu caminhão, rebocador, carreta ou semirreboque. Assistência 24h em todo o Brasil e resposta pelo WhatsApp.', // NOVO
+  ogTitle: 'Simule a proteção do seu caminhão ou carreta | AV Brasil Proteção', // NOVO
+  ogDescription: 'Proteção veicular colaborativa para caminhões, rebocadores, carretas e semirreboques em todo o Brasil. Assistência 24h e preço justo pelo rateio.', // adaptado de Copy §8.3
+  wa: 'pesado',
+  hero: {
+    ...G.hero,
+    h1: ['Seu veículo é seu sustento.', 'A gente protege os dois.'], // Copy §3.1, variação B (aprovado pelo time, 10/12)
+    sub: 'Proteção para caminhão, rebocador, carreta e semirreboque, com assistência 24 horas em todo o Brasil.', // NOVO (aprovado pelo time, 10/12)
+    // Imagem gerada por IA (Gemini, 10/12): miniaturas só de pesados, sem pessoas e sem marcas.
+    bg: { src: 'foto-miniaturas-pesados', w: 1600, h: 900 },
+  },
+  sim: {
+    ...G.sim,
+    opts: [ // nomes: pedido do time (10/12) · linhas curtas: as mesmas da genérica
+      { k: 'pesado_caminhao', art: 'truck', t: 'Caminhão ou Rebocador', d: 'Do 3/4 ao cavalo mecânico' },
+      { k: 'pesado_carreta', art: 'trailer', t: 'Carreta ou Semirreboque', d: 'O implemento do seu frete' },
+    ],
+  },
+  risk: null,
+  // Faixa de riscos (pedido do time, 10/12): base na página antiga, textos NOVOS. Peças: mesmos valores da página antiga.
+  cost: {
+    eyebrow: 'Imprevisto não avisa', // genérica
+    title: 'Não ter proteção <span class="lp-em">pode custar mais caro</span> do que você imagina.', // página antiga
+    label: 'Exemplo de orçamento', // NOVO
+    case: 'Conserto de um caminhão após colisão frontal', // NOVO
+    parts: [['Capô', 10500], ['Para-lama', 3470], ['Grade dianteira', 1900], ['Para-choque', 2870], ['Farol', 1400], ['Conjunto de radiadores', 4295], ['Travessa do chassi', 2875], ['Hélice do motor', 2800], ['Guincho e assistência', 4300]],
+    totalLabel: 'Total do conserto', // NOVO
+    note: 'Valores de referência. Podem variar conforme o modelo e a região.', // NOVO
+    after: 'Sem proteção, essa conta é toda sua. Com a AV, você paga só a participação que escolheu na adesão, e o restante fica com a proteção, conforme o plano.', // NOVO (base: Copy §3.4 passo 3)
+    photos: [['risco-batida-principal', 960, 640], ['risco-batida-detalhe', 720, 480]], // geradas por IA (Gemini, 10/12)
+  },
+  odds: {
+    eyebrow: 'Os números da estrada', // NOVO
+    title: 'Vale a pena colocar a <span class="lp-em">sua tranquilidade</span> em risco?', // página antiga
+    // [ícone, número (count = inteiro animado), texto do número, resposta da AV, fonte]: números NOVOS, com fonte (validar)
+    items: [
+      ['alert', { n: 199 }, 'acidentes por dia nas rodovias federais', 'Proteção do veículo e proteção para terceiros, conforme o plano.', 'PRF, balanço de 2025'],
+      ['tire', { v: '58,9%' }, 'das rodovias avaliadas têm problemas de conservação', 'Destombamento, retirada de buraco e assistência 24 horas em todo o Brasil.', 'Pesquisa CNT de Rodovias 2026'],
+      ['lock', { pre: '+', n: 23 }, 'roubos de carga por dia no Brasil', 'Rastreamento e monitoramento com pronta resposta: mais chances de recuperar o seu veículo.', 'NTC&amp;Logística, levantamento de 2025'],
+      ['tow', { t: 'Veículo parado' }, 'é dinheiro perdido', 'Assistência 24 horas onde você estiver: guincho, socorro mecânico e troca de pneu, conforme o plano.', null],
+    ],
+    photos: [['risco-rodovia', 960, 640], ['risco-noite', 720, 480]], // geradas por IA (Gemini, 10/12)
+  },
+  benefits: {
+    ...G.benefits,
+    // Pedido do time (10/12): sem "Carro reserva"; sai também o APP. Entram "Proteção de acessórios" e "Destombamento e retirada de buraco".
+    cards: [
+      { ...byTitle('Proteção do veículo'), li: ['Colisão', 'Incêndio', 'Roubo e furto', 'Fenômenos naturais'] }, // igual à genérica
+      byTitle('Proteção para terceiros'),
+      byTitle('Rastreamento e monitoramento'),
+      { ...byTitle('Proteção de acessórios'), li: ['Implemento rodoviário', 'Munck', 'Kit gás'] }, // V3 (ordem: implemento primeiro)
+      byTitle('Destombamento e retirada de buraco'), // V3
+      G.benefits.cards[5], // Vidros, faróis e retrovisores (igual à genérica)
+    ].map(({ icon, t, d, li }) => ({ icon, t, d, li: li && (t === 'Proteção do veículo' || t === 'Proteção de acessórios') ? li : null })),
+    // Painel: sem "Destombamento e retirada de buraco" (virou cartão); carro reserva já não estava no painel.
+    panel: { ...G.benefits.panel, li: G.benefits.panel.li.filter((l) => !l.startsWith('Destombamento')) },
+  },
+  faq: {
+    ...G.faq,
+    items: G.faq.items.map((f) => (f[0] === 'Quais veículos vocês protegem?'
+      ? [f[0], 'Caminhões e rebocadores, carretas e semirreboques. Simule pelo WhatsApp para confirmar o seu modelo.'] // adaptado de Copy §3.12 #3
+      : f)),
+  },
+};
+
+/* ---- Faixa de riscos: genérica (4 dores) ou de pesados (custo do conserto + números) ---- */
+const brl = (v) => v.toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+const pic = (name, w, h, cls = '') => `<picture><source srcset="assets/img/${name}.webp" type="image/webp"><img${cls ? ` class="${cls}"` : ''} src="assets/img/${name}.jpg" alt="" width="${w}" height="${h}" loading="lazy" decoding="async"></picture>`;
+function riskSection(p) {
+  if (!p.cost) return `<!-- 02 · RISCO (dores do público, Copy §1.3) -->
+<section id="riscos" class="lp-risk avb-section" aria-labelledby="risk-title">
+  <div class="avb-container lp-risk__in">
+    <div class="lp-risk__media" aria-hidden="true">
+      <span class="lp-risk__dots"></span>
+      <div class="lp-risk__ph lp-risk__ph--a"><img src="assets/img/foto-caminhao-na-estrada.jpg" alt="" width="780" height="438" loading="lazy" decoding="async"></div>
+      <div class="lp-risk__ph lp-risk__ph--b"><img src="assets/img/foto-casal-no-carro.jpg" alt="" width="740" height="494" loading="lazy" decoding="async"></div>
+      <div class="hchip lp-risk__chip">${ic('shield-check')}<span><strong>Assistência 24h</strong><small>Todo o Brasil</small></span></div>
+    </div>
+    <div class="lp-risk__copy">
+      ${eyebrow(p.risk.eyebrow)}
+      <h2 id="risk-title" class="h1" data-reveal>${p.risk.title}</h2>
+      <ul class="lp-risk__list">${p.risk.items.map(([i, t, d]) => `<li data-reveal><span class="tile">${ic(i)}</span><div><h3 class="h4">${t}</h3><p class="body-md">${d}</p></div></li>`).join('')}</ul>
+    </div>
+  </div>
+</section>`;
+  const c = p.cost, o = p.odds, total = c.parts.reduce((s, [, v]) => s + v, 0);
+  const media = (ph, mod, chip = '') => `<div class="lp-cost__media lp-cost__media--${mod}" aria-hidden="true" data-pair>
+      <span class="lp-risk__dots"></span>
+      <div class="lp-cost__ph lp-cost__ph--a" data-pair-a>${pic(...ph[0])}</div>
+      <div class="lp-cost__ph lp-cost__ph--b" data-pair-b>${pic(...ph[1])}</div>${chip}
+    </div>`;
+  const stat = (s) => s.t ? `<strong class="lp-odds__n lp-odds__n--t">${s.t}</strong>`
+    : `<strong class="lp-odds__n">${s.pre || ''}${s.n != null ? `<span data-count="${s.n}" style="min-width:${String(s.n).length}ch">${s.n}</span>` : s.v}</strong>`;
+  return `<!-- 02 · RISCO (pesados): A) quanto custa uma batida · B) os números da estrada -->
+<section id="riscos" class="lp-cost avb-section" aria-labelledby="cost-title">
+  <div class="avb-container lp-cost__row">
+    ${media(c.photos, 'a')}
+    <div class="lp-cost__copy">
+      ${eyebrow(c.eyebrow)}
+      <h2 id="cost-title" class="h1" data-reveal>${c.title}</h2>
+      <figure class="lp-bill" data-reveal data-bill>
+        <figcaption class="lp-bill__head"><span class="overline">${c.label}</span><span class="lp-bill__case">${c.case}</span></figcaption>
+        <ul class="lp-bill__list">${c.parts.map(([n, v], i) => `<li style="--i:${i}"><span class="lp-bill__n">${n}</span><span class="lp-bill__dots" aria-hidden="true"></span><span class="lp-bill__v">R$ ${brl(v)}</span></li>`).join('')}</ul>
+        <p class="lp-bill__total"><span>${c.totalLabel}</span><strong>R$ <span data-bill-total="${total}">${brl(total)}</span></strong></p>
+      </figure>
+      <p class="caption lp-bill__note">${c.note}</p>
+      <p class="body-lg lp-cost__after" data-reveal>${c.after}</p>
+      <div data-reveal>${cta('Simular proteção', p.wa)}</div>
+    </div>
+  </div>
+  <div class="avb-container lp-cost__row lp-cost__row--b">
+    <div class="lp-cost__copy lp-odds">
+      ${eyebrow(o.eyebrow)}
+      <h2 id="odds-title" class="h1" data-reveal>${o.title}</h2>
+      <ul class="lp-odds__list">${o.items.map(([i, s, t, a, src]) => `<li data-reveal><span class="tile">${ic(i)}</span><div><p class="lp-odds__stat">${stat(s)} <span class="lp-odds__t">${t}</span></p><p class="lp-odds__ans">${ic('shield-check')}<span>${a}</span></p>${src ? `<p class="caption lp-odds__src">Fonte: ${src}.</p>` : ''}</div></li>`).join('')}</ul>
+    </div>
+    ${media(o.photos, 'b', `\n      <div class="hchip lp-risk__chip lp-cost__chip">${ic('shield-check')}<span><strong>Assistência 24h</strong><small>Todo o Brasil</small></span></div>`)}
+  </div>
+</section>`;
+}
+
 /* ==========================================================================
    Marcação
    ========================================================================== */
@@ -145,6 +276,7 @@ function page(slug, p) {
   used.clear();
   const url = `https://avbrasilprotecao.com.br/${slug}`;
   const logos = pickLogos(p.rede.logos, p.rede.seed);
+  const bg = p.hero.bg || { src: 'foto-miniaturas-veiculos', w: 1600, h: 893 };
   const body = `
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
@@ -164,7 +296,7 @@ function page(slug, p) {
 
 <!-- 01 · HERO + SIMULADOR -->
 <section id="inicio" class="hero lp-hero avb-on-brand" data-tone="dark" aria-labelledby="hero-title">
-  <div class="hero__bg lp-hero__bg" aria-hidden="true"><picture><source srcset="assets/img/foto-miniaturas-veiculos.webp" type="image/webp"><img src="assets/img/foto-miniaturas-veiculos.jpg" alt="" width="1600" height="893" fetchpriority="high"></picture></div>
+  <div class="hero__bg lp-hero__bg" aria-hidden="true"><picture><source srcset="assets/img/${bg.src}.webp" type="image/webp"><img src="assets/img/${bg.src}.jpg" alt="" width="${bg.w}" height="${bg.h}" fetchpriority="high"></picture></div>
   <svg class="hero__waves" aria-hidden="true" viewBox="0 0 1440 600" preserveAspectRatio="none">${Array.from({ length: 9 }, (_, i) => `<path d="M-20 ${140 + i * 38} C 280 ${40 + i * 30}, 520 ${300 + i * 22}, 800 ${160 + i * 34} S 1280 ${60 + i * 40}, 1480 ${200 + i * 30}" fill="none" stroke="#fff" stroke-width="1.4"/>`).join('')}</svg>
   <div class="avb-container hero__in lp-hero__in">
     <div class="hero__copy lp-hero__copy">
@@ -191,22 +323,7 @@ function page(slug, p) {
   </div>
 </section>
 
-<!-- 02 · RISCO (dores do público, Copy §1.3) -->
-<section id="riscos" class="lp-risk avb-section" aria-labelledby="risk-title">
-  <div class="avb-container lp-risk__in">
-    <div class="lp-risk__media" aria-hidden="true">
-      <span class="lp-risk__dots"></span>
-      <div class="lp-risk__ph lp-risk__ph--a"><img src="assets/img/foto-caminhao-na-estrada.jpg" alt="" width="780" height="438" loading="lazy" decoding="async"></div>
-      <div class="lp-risk__ph lp-risk__ph--b"><img src="assets/img/foto-casal-no-carro.jpg" alt="" width="740" height="494" loading="lazy" decoding="async"></div>
-      <div class="hchip lp-risk__chip">${ic('shield-check')}<span><strong>Assistência 24h</strong><small>Todo o Brasil</small></span></div>
-    </div>
-    <div class="lp-risk__copy">
-      ${eyebrow(p.risk.eyebrow)}
-      <h2 id="risk-title" class="h1" data-reveal>${p.risk.title}</h2>
-      <ul class="lp-risk__list">${p.risk.items.map(([i, t, d]) => `<li data-reveal><span class="tile">${ic(i)}</span><div><h3 class="h4">${t}</h3><p class="body-md">${d}</p></div></li>`).join('')}</ul>
-    </div>
-  </div>
-</section>
+${riskSection(p)}
 
 <!-- 03 · NÚMEROS (V3) -->
 <section id="numeros" class="nums avb-on-brand" data-tone="dark" aria-labelledby="nums-title">
