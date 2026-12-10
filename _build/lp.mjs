@@ -255,7 +255,6 @@ function riskSection(p) {
       </figure>
       <p class="caption lp-bill__note">${c.note}</p>
       <p class="body-lg lp-cost__after" data-reveal>${c.after}</p>
-      <div data-reveal>${cta('Simular proteção', p.wa)}</div>
     </div>
   </div>
   <div class="avb-container lp-cost__row lp-cost__row--b">
