@@ -193,15 +193,15 @@ PAGES['simular-protecao-pesado'] = {
   },
   benefits: {
     ...G.benefits,
-    // Pedido do time (10/12): sem "Carro reserva"; sai também o APP. Entram "Proteção de acessórios" e "Destombamento e retirada de buraco".
+    // Pedido do time (10/12): sem "Carro reserva"; sai também o APP; entra "Destombamento e retirada de buraco".
+    // "Proteção de acessórios" chegou a entrar e saiu a pedido do time (10/12). Com 5 cartões, o último ocupa a linha toda (css/lp.css).
     cards: [
       { ...byTitle('Proteção do veículo'), li: ['Colisão', 'Incêndio', 'Roubo e furto', 'Fenômenos naturais'] }, // igual à genérica
       byTitle('Proteção para terceiros'),
       byTitle('Rastreamento e monitoramento'),
-      { ...byTitle('Proteção de acessórios'), li: ['Implemento rodoviário', 'Munck', 'Kit gás'] }, // V3 (ordem: implemento primeiro)
       byTitle('Destombamento e retirada de buraco'), // V3
       G.benefits.cards[5], // Vidros, faróis e retrovisores (igual à genérica)
-    ].map(({ icon, t, d, li }) => ({ icon, t, d, li: li && (t === 'Proteção do veículo' || t === 'Proteção de acessórios') ? li : null })),
+    ].map(({ icon, t, d, li }) => ({ icon, t, d, li: t === 'Proteção do veículo' ? li : null })),
     // Painel: sem "Destombamento e retirada de buraco" (virou cartão); carro reserva já não estava no painel.
     panel: { ...G.benefits.panel, li: G.benefits.panel.li.filter((l) => !l.startsWith('Destombamento')) },
   },

@@ -329,3 +329,9 @@ html.motion-ok .lp-bill.is-in .lp-bill__list li { opacity: 1; transform: none; t
   .lp-odds__list > li { gap: 12px; } .lp-odds__list .tile { width: 40px; height: 40px; }
 }
 @media (min-width: 1024px) { .lp-cost__media--a { align-self: start; position: sticky; top: 140px; } }
+/* Benefícios com número ímpar de cartões (/simular-protecao-pesado tem 5): o último ocupa a linha toda */
+.lp-ben__cards > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (min-width: 520px) {
+  .lp-ben__cards > li:last-child:nth-child(odd) { grid-template-columns: auto minmax(0, 1fr); column-gap: 20px; align-items: start; }
+  .lp-ben__cards > li:last-child:nth-child(odd) .tile { grid-row: 1 / span 3; }
+}
